@@ -10,6 +10,7 @@ import { FileText, Coins, Shield, Clock, Star, Zap, CheckCircle, AlertCircle, Ar
 import { DeveloperContract, developerContractService } from '../services/DeveloperContractService';
 
 import './ContractWizard.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from './Amendments';
 
 interface ContractWizardProps {
   isOpen: boolean;
@@ -499,10 +500,11 @@ const ContractWizard: React.FC<ContractWizardProps> = ({
             
             <div className="token-benefits">
               <h4>🎯 Token Benefits</h4>
+              <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noTrading]} />
               <ul>
-                <li><CheckCircle size={16} /> <strong>Revenue Sharing:</strong> Earn dividends from app revenues</li>
+                <li><CheckCircle size={16} /> <del><strong>Revenue Sharing:</strong> Earn dividends from app revenues</del> <AmendmentMark n={1} /></li>
                 <li><CheckCircle size={16} /> <strong>Governance Rights:</strong> Vote on platform decisions</li>
-                <li><CheckCircle size={16} /> <strong>Trading:</strong> Trade tokens on integrated exchange</li>
+                <li><CheckCircle size={16} /> <del><strong>Trading:</strong> Trade tokens on integrated exchange</del> <AmendmentMark n={2} /></li>
                 <li><CheckCircle size={16} /> <strong>Performance Bonuses:</strong> Extra tokens for quality work</li>
                 <li><CheckCircle size={16} /> <strong>Vesting Protection:</strong> Tokens vest over time for stability</li>
               </ul>
