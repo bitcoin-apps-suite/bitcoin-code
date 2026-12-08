@@ -12,6 +12,14 @@ import { DeveloperContract, developerContractService } from '../services/Develop
 import './ContractWizard.css';
 import { Amendments, AmendmentMark, AMENDMENT_TEXT } from './Amendments';
 
+// One amendments list, shown on the contract-type and token steps (only one step renders at a time).
+const WIZARD_AMENDMENTS = [
+  AMENDMENT_TEXT.noDividends,
+  AMENDMENT_TEXT.noTrading,
+  'the "High upside potential" and "Equity-like rewards" labels on the Revenue Share contract type have been removed.',
+  'equity or revenue share for contributors is arranged privately, one to one, and isn\'t offered here. The Revenue Share contract type is struck through and can no longer be selected.',
+];
+
 interface ContractWizardProps {
   isOpen: boolean;
   onClose: () => void;
@@ -326,6 +334,7 @@ const ContractWizard: React.FC<ContractWizardProps> = ({
                 <p>Choose how you want to work and get compensated</p>
               </div>
             </div>
+            <Amendments items={WIZARD_AMENDMENTS} />
             
             <div className="contract-types">
               {[
@@ -352,16 +361,19 @@ const ContractWizard: React.FC<ContractWizardProps> = ({
                 },
                 {
                   type: 'revenue-share',
-                  title: 'Revenue Share',
-                  description: 'Get paid based on app revenue performance',
+                  title: <><del>Revenue Share</del> <AmendmentMark n={4} /></>,
+                  description: <del>Get paid based on app revenue performance</del>,
                   icon: <Coins />,
-                  features: ['Performance-based', 'High upside potential', 'Equity-like rewards']
+                  features: ['Performance-based']
                 }
               ].map(contractType => (
                 <div
                   key={contractType.type}
                   className={`contract-type-card ${formData.contractType === contractType.type ? 'selected' : ''}`}
-                  onClick={() => setFormData({...formData, contractType: contractType.type as any})}
+                  onClick={() => {
+                    if (contractType.type === 'revenue-share') return; // struck: not offered here
+                    setFormData({...formData, contractType: contractType.type as any});
+                  }}
                 >
                   <div className="contract-icon">{contractType.icon}</div>
                   <h4>{contractType.title}</h4>
@@ -500,7 +512,7 @@ const ContractWizard: React.FC<ContractWizardProps> = ({
             
             <div className="token-benefits">
               <h4>🎯 Token Benefits</h4>
-              <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noTrading]} />
+              <Amendments items={WIZARD_AMENDMENTS} />
               <ul>
                 <li><CheckCircle size={16} /> <del><strong>Revenue Sharing:</strong> Earn dividends from app revenues</del> <AmendmentMark n={1} /></li>
                 <li><CheckCircle size={16} /> <strong>Governance Rights:</strong> Vote on platform decisions</li>
