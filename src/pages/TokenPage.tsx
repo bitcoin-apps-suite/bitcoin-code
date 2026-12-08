@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import './TokenPage.css';
+import { Amendments, AmendmentMark, AMENDMENT_TEXT } from '../components/Amendments';
 
 const TokenPage: React.FC = () => {
   const [devSidebarCollapsed, setDevSidebarCollapsed] = useState(() => {
@@ -40,6 +41,7 @@ const TokenPage: React.FC = () => {
     <div className="App">
       <div className={`token-page ${!isMobile && !devSidebarCollapsed ? 'with-sidebar-expanded' : ''} ${!isMobile && devSidebarCollapsed ? 'with-sidebar-collapsed' : ''}`}>
       <div className="token-container">
+        <Amendments items={[AMENDMENT_TEXT.noDividends, AMENDMENT_TEXT.noOffer, AMENDMENT_TEXT.noTrading]} />
         {/* Hero Section */}
         <section className="token-hero">
           <h1><span style={{color: '#ffffff'}}>The</span> Bitcoin Code <span style={{color: '#ffffff'}}>Token</span></h1>
@@ -69,11 +71,11 @@ const TokenPage: React.FC = () => {
               </div>
               <div className="point">
                 <h3>Code Monetization</h3>
-                <p>Developers earn tokens and dividends from their code NFTs</p>
+                <p><del>Developers earn tokens and dividends from their code NFTs</del> <AmendmentMark n={1} /></p>
               </div>
               <div className="point">
                 <h3>Community Driven</h3>
-                <p>Contributors own the platform they help build</p>
+                <p><del>Contributors own the platform they help build</del> <AmendmentMark n={1} /></p>
               </div>
             </div>
           </div>
@@ -90,11 +92,11 @@ const TokenPage: React.FC = () => {
                 who contribute meaningful code that gets merged into production
               </li>
               <li>
-                <strong>Revenue Sharing:</strong> The Bitcoin Corporation LTD intends to distribute 
-                dividends to token holders from subscription revenues and exchange fees
+                <del><strong>Revenue Sharing:</strong> The Bitcoin Corporation LTD intends to distribute 
+                dividends to token holders from subscription revenues and exchange fees</del> <AmendmentMark n={1} />
               </li>
               <li>
-                <strong>Contribution = Ownership:</strong> Build value, receive tokens, share in success
+                <del><strong>Contribution = Ownership:</strong> Build value, receive tokens, share in success</del> <AmendmentMark n={1} />
               </li>
               <li>
                 <strong>Transparent Allocation:</strong> All token grants are recorded on-chain via BSV
@@ -118,8 +120,8 @@ const TokenPage: React.FC = () => {
                 capital raising. $BCODE tokens are rewards for contribution, not investment instruments
               </li>
               <li>
-                <strong>Future Equity:</strong> The Bitcoin Corporation LTD may incorporate and offer 
-                regulated equity shares separately from the token system
+                <del><strong>Future Equity:</strong> The Bitcoin Corporation LTD may incorporate and offer 
+                regulated equity shares separately from the token system</del> <AmendmentMark n={2} />
               </li>
             </ul>
           </div>
@@ -186,7 +188,7 @@ const TokenPage: React.FC = () => {
                   <span className="arrow">→</span>
                 </div>
                 <div className="flow-item">
-                  <span>Dividends to $BCODE holders</span>
+                  <del><span>Dividends to $BCODE holders</span></del> <AmendmentMark n={1} />
                   <span className="arrow">→</span>
                 </div>
                 <div className="flow-item">
@@ -272,19 +274,19 @@ const TokenPage: React.FC = () => {
           <h2>Legal & Regulatory Notice</h2>
           <div className="legal-content">
             <p>
-              <strong>Revenue Sharing Model:</strong> The $BCODE token is designed to enable revenue 
+              <del><strong>Revenue Sharing Model:</strong> The $BCODE token is designed to enable revenue 
               sharing with contributors through dividend distributions. Token holders may receive dividends 
-              based on platform revenues from subscriptions and platform fees.
+              based on platform revenues from subscriptions and platform fees.</del> <AmendmentMark n={1} />
             </p>
             <p>
-              <strong>Trading & Liquidity:</strong> The $BCODE token is intended to be freely tradable 
+              <del><strong>Trading & Liquidity:</strong> The $BCODE token is intended to be freely tradable 
               on the Bitcoin Code Platform and associated platforms. We encourage an active secondary 
-              market to provide liquidity and price discovery for contributors' work.
+              market to provide liquidity and price discovery for contributors' work.</del> <AmendmentMark n={3} />
             </p>
             <p>
-              <strong>$BSHARE Fundraising:</strong> The Bitcoin Corporation LTD intends to issue $BSHARE 
+              <del><strong>$BSHARE Fundraising:</strong> The Bitcoin Corporation LTD intends to issue $BSHARE 
               tokens as a fundraising mechanism. These tokens will represent participation in the platform's 
-              success and may be offered through appropriate channels.
+              success and may be offered through appropriate channels.</del> <AmendmentMark n={2} />
             </p>
             <p>
               By participating in the token ecosystem, you acknowledge that token allocation is discretionary, 
